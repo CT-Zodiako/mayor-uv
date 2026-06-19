@@ -8,26 +8,30 @@ ESP32 (PlatformIO)
   ├── Telemetría MQTT  ──► HiveMQ Cloud (TLS 8883)
   │                             │
   │                             ▼
-  │                    Backend NestJS
+  │                    Backend NestJS (Render)
   │                      │       │
-  │                      │       ├── WebSocket ──► Dashboard Angular
-  │                      │       └── Firestore  ──► persistencia
+  │                      │       ├── WebSocket ──► Dashboard Angular (Firebase Hosting)
+  │                      │       └── Firestore  ──► persistencia (Firebase)
   │
-  └── Fallback HTTP ──────────► Backend NestJS
+  └── Fallback HTTP ──────────► Backend NestJS (Render)
 ```
 
 El backend es el único punto de integración. El frontend Angular nunca se conecta directamente a HiveMQ ni a Firebase — todos los datos fluyen a través de NestJS.
 
+**Repositorios:**
+- `mayor-uv`: firmware, frontend Angular, documentación.
+- `mayor-uv-backend`: backend NestJS, Docker y configuración de Render.
+
 ## Componentes
 
-| Componente | Tecnología | Rol |
-|------------|------------|-----|
-| Firmware | ESP32 + PlatformIO | Leer sensores, publicar MQTT, HTTP opcional |
-| Broker MQTT | HiveMQ Cloud (TLS) | Bus de mensajes entre ESP32 y backend |
-| Backend | NestJS | Validar, persistir y difundir telemetría |
-| Persistencia | Firebase / Firestore | Almacenar metadatos de estaciones y lecturas |
-| Tiempo real | Gateway Socket.IO | Enviar lecturas en vivo a Angular |
-| Frontend | Angular | Dashboard responsive para operadores y analistas |
+| Componente | Tecnología | Hosting | Rol |
+|------------|------------|---------|-----|
+| Firmware | ESP32 + PlatformIO | Dispositivo físico | Leer sensores, publicar MQTT, HTTP opcional |
+| Broker MQTT | HiveMQ Cloud (TLS) | HiveMQ Cloud | Bus de mensajes entre ESP32 y backend |
+| Backend | NestJS | Render | Validar, persistir y difundir telemetría |
+| Persistencia | Firebase / Firestore | Firebase | Almacenar metadatos de estaciones y lecturas |
+| Tiempo real | Gateway Socket.IO | Render | Enviar lecturas en vivo a Angular |
+| Frontend | Angular | Firebase Hosting | Dashboard responsive para operadores y analistas |
 
 ## Decisiones de diseño clave
 

@@ -2,7 +2,9 @@
 
 **Framework**: NestJS  
 **Estilo**: Arquitectura limpia en capas  
-**Runtime**: Node.js
+**Runtime**: Node.js  
+**Repositorio**: El backend vive en su propio repositorio: `mayor-uv-backend`.  
+**Hosting**: Deployado en Render usando Docker.
 
 ## Estructura de módulos
 
@@ -122,3 +124,25 @@ Ver `backend/.env.example` para la lista completa. El backend arranca con todas 
 | `FIREBASE_PROJECT_ID` | no | Habilita persistencia en Firestore |
 | `FIREBASE_CLIENT_EMAIL` | si Firebase habilitado | Cuenta de servicio |
 | `FIREBASE_PRIVATE_KEY` | si Firebase habilitado | Cuenta de servicio |
+| `FIREBASE_PRIVATE_KEY_BASE64` | alternativa a `FIREBASE_PRIVATE_KEY` | Cuenta de servicio codificada en base64 (recomendado para Render) |
+| `CORS_ORIGINS` | no | Orígenes permitidos separados por coma, por ejemplo `https://uv-mayor.web.app,http://localhost:4200` |
+
+## Hosting en Render
+
+El backend se deploya como un Web Service de Render usando el `Dockerfile` del repositorio `mayor-uv-backend`. La configuración está en `render.yaml`.
+
+### Health check
+
+El endpoint `GET /health` responde sin depender de Firebase ni MQTT:
+
+```json
+{
+  "status": "ok",
+  "service": "uv-mayor-backend",
+  "timestamp": "2026-06-19T..."
+}
+```
+
+### Mantener vivo el servicio gratis
+
+Render Free duerme la app después de 15 minutos sin tráfico HTTP entrante. Para evitarlo, se configura un ping gratuito (por ejemplo, en https://cron-job.org) cada 10 minutos al endpoint `/health`.
