@@ -30,3 +30,8 @@ firmware/.vscode/c_cpp_properties.json
 .DS_Store
 .vscode/
 !.vscode/extensions.json
+
+# Documentation — vive en Linear, no en el repo (el repo = solo el sistema)
+docs/
+PDR.md
+
