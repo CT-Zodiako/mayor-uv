@@ -35,6 +35,8 @@ firmware/.vscode/c_cpp_properties.json
 docs/
 PDR.md
 
-# Embedded repo — tiene su propio .git/remoto (mayor-uv-backend.git)
+# Embedded repos — cada uno tiene su propio .git/remoto
 mayor-uv-backend/
+frontend/
+firmware/
 
