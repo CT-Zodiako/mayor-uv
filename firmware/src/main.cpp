@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
+#include <WiFi.h>
 #include "config/station_config.h"
 #include "network/WifiManager.h"
 #include "network/MqttClient.h"
@@ -53,7 +54,13 @@ void setup() {
 }
 
 void loop() {
-  ensureMqttConnected();
+  if (WiFi.status() != WL_CONNECTED) {
+    connectWifi();
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    ensureMqttConnected();
+  }
 
   unsigned long now = millis();
   if (now - lastTelemetryAt >= TELEMETRY_INTERVAL_MS) {

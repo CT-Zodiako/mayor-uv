@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Light theme (default) */
+  --uv-bg: #f8fafc;
+  --uv-bg-gradient-1: rgba(6, 182, 212, 0.10);
+  --uv-bg-gradient-2: rgba(249, 115, 22, 0.06);
+  --uv-surface: #ffffff;
+  --uv-surface-elevated: #f1f5f9;
+  --uv-surface-muted: #e2e8f0;
+  --uv-text: #0f172a;
+  --uv-text-muted: #475569;
+  --uv-text-subtle: #64748b;
+  --uv-border: #cbd5e1;
+  --uv-border-subtle: #e2e8f0;
+  --uv-accent: #0891b2;
+  --uv-accent-rgb: 8, 145, 178;
+  --uv-online: #16a34a;
+  --uv-online-bg: rgba(22, 163, 74, 0.12);
+  --uv-shadow: rgba(0, 0, 0, 0.08);
+  --uv-overlay: rgba(15, 23, 42, 0.60);
+}
+
+:root.dark {
+  /* Dark theme (matches the original appearance) */
+  --uv-bg: #051424;
+  --uv-bg-gradient-1: rgba(93, 230, 255, 0.12);
+  --uv-bg-gradient-2: rgba(255, 185, 95, 0.08);
+  --uv-surface: #0a0a0a;
+  --uv-surface-elevated: #0f0f0f;
+  --uv-surface-muted: #151515;
+  --uv-text: #d4e4fa;
+  --uv-text-muted: #c6c6cd;
+  --uv-text-subtle: #888888;
+  --uv-border: #45464d;
+  --uv-border-subtle: #2a2a2a;
+  --uv-accent: #5de6ff;
+  --uv-accent-rgb: 93, 230, 255;
+  --uv-online: #00ff88;
+  --uv-online-bg: rgba(0, 255, 136, 0.10);
+  --uv-shadow: rgba(0, 0, 0, 0.30);
+  --uv-overlay: rgba(0, 0, 0, 0.80);
+}
+
 html,
 body {
   min-height: 100%;
@@ -11,10 +53,10 @@ body {
 body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at 15% 10%, rgba(93, 230, 255, 0.12), transparent 28rem),
-    radial-gradient(circle at 85% 0%, rgba(255, 185, 95, 0.08), transparent 24rem),
-    #051424;
-  color: #d4e4fa;
+    radial-gradient(circle at 15% 10%, var(--uv-bg-gradient-1), transparent 28rem),
+    radial-gradient(circle at 85% 0%, var(--uv-bg-gradient-2), transparent 24rem),
+    var(--uv-bg);
+  color: var(--uv-text);
 }
 
 * {
@@ -24,4 +66,42 @@ body {
 .mat-mdc-card {
   --mdc-elevated-card-container-color: transparent;
   --mdc-outlined-card-container-color: transparent;
+}
+
+@layer utilities {
+  .uv-surface {
+    background-color: var(--uv-surface);
+  }
+
+  .uv-surface-elevated {
+    background-color: var(--uv-surface-elevated);
+  }
+
+  .uv-surface-muted {
+    background-color: var(--uv-surface-muted);
+  }
+
+  .uv-text {
+    color: var(--uv-text);
+  }
+
+  .uv-text-muted {
+    color: var(--uv-text-muted);
+  }
+
+  .uv-text-subtle {
+    color: var(--uv-text-subtle);
+  }
+
+  .uv-border {
+    border-color: var(--uv-border);
+  }
+
+  .uv-border-subtle {
+    border-color: var(--uv-border-subtle);
+  }
+
+  .uv-accent {
+    color: var(--uv-accent);
+  }
 }

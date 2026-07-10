@@ -6,17 +6,17 @@ import { SensorValue } from '../../../data-access/models/telemetry.model';
   selector: 'app-sensor-card',
   imports: [MatCardModule],
   template: `
-    <mat-card class="h-full overflow-hidden rounded-2xl border border-slate-700 bg-[#0d1c2d] text-slate-100 shadow-xl shadow-black/10">
+    <mat-card class="h-full overflow-hidden rounded-2xl border border-[var(--uv-border)] bg-[var(--uv-surface-elevated)] text-[var(--uv-text)] shadow-xl shadow-[var(--uv-shadow)]">
       <mat-card-content>
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-cyan-300">{{ sensor?.type }}</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--uv-accent)]">{{ sensor?.type }}</p>
             <h3 class="mt-1 font-semibold" [class.text-lg]="variant !== 'compact'" [class.text-base]="variant === 'compact'">
               {{ sensor?.label || sensor?.type }}
             </h3>
           </div>
           <span
-            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-xs font-bold text-cyan-200"
+            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--uv-accent)]/30 bg-[var(--uv-accent)]/10 text-xs font-bold text-[var(--uv-accent)]"
             [attr.title]="description"
             aria-label="Measurement information"
           >
@@ -25,10 +25,10 @@ import { SensorValue } from '../../../data-access/models/telemetry.model';
         </div>
 
         <div class="mt-4 font-black tracking-tight" [class.text-3xl]="variant !== 'compact'" [class.text-2xl]="variant === 'compact'">
-          {{ formatValue(sensor?.value) }} <span class="text-sm font-semibold text-slate-400">{{ sensor?.unit }}</span>
+          {{ formatValue(sensor?.value) }} <span class="text-sm font-semibold text-[var(--uv-text-muted)]">{{ sensor?.unit }}</span>
         </div>
 
-        <p class="mt-3 text-sm leading-5 text-slate-400" [class.line-clamp-2]="variant === 'compact'">{{ description }}</p>
+        <p class="mt-3 text-sm leading-5 text-[var(--uv-text-muted)]" [class.line-clamp-2]="variant === 'compact'">{{ description }}</p>
       </mat-card-content>
     </mat-card>
   `,
@@ -41,7 +41,7 @@ export class SensorCardComponent {
     return SENSOR_DESCRIPTIONS[this.sensor?.type ?? ''] ?? 'Muestra una medición enviada por la estación.';
   }
 
-  formatValue(value?: number): string {
+  formatValue(value?: number | null): string {
     if (value === undefined || value === null || Number.isNaN(value)) {
       return '--';
     }
@@ -50,8 +50,8 @@ export class SensorCardComponent {
 }
 
 const SENSOR_DESCRIPTIONS: Record<string, string> = {
-  temperature: 'Temperatura del aire medida por el DHT22.',
-  humidity: 'Cantidad de humedad en el aire medida por el DHT22.',
+  temperature: 'Temperatura del aire medida por el DHT.',
+  humidity: 'Cantidad de humedad en el aire medida por el DHT.',
   temperature_bme280: 'Temperatura del aire medida por el BME280.',
   humidity_bme280: 'Humedad del aire medida por el BME280.',
   pressure: 'Presión atmosférica; ayuda a observar cambios del clima.',

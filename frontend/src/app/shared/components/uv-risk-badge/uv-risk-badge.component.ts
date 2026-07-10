@@ -18,6 +18,6 @@ export class UvRiskBadgeComponent {
       high: 'bg-uv-high',
       very_high: 'bg-uv-veryHigh',
       extreme: 'bg-uv-extreme',
-    }[this.riskLevel ?? ''] ?? 'bg-slate-500';
+    }[this.riskLevel ?? ''] ?? 'bg-[var(--uv-text-subtle)]';
   }
 }

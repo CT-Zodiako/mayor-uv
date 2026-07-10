@@ -1,8 +1,9 @@
 export interface SensorValue {
   type: string;
   label?: string;
-  value: number;
+  value?: number | null;
   unit: string;
+  status?: 'ok' | 'disconnected' | 'error';
 }
 
 export interface TelemetryReading {

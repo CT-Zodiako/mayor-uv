@@ -11,21 +11,24 @@ bool DhtSensor::read(JsonArray sensors) {
   float temperature = dht.readTemperature();
   float humidity = dht.readHumidity();
 
-  if (isnan(temperature) || isnan(humidity)) {
+  bool connected = !isnan(temperature) && !isnan(humidity);
+
+  if (!connected) {
     Serial.println("DHT read failed");
-    return false;
   }
 
   JsonObject temp = sensors.add<JsonObject>();
   temp["type"] = "temperature";
   temp["label"] = "Temperature";
-  temp["value"] = temperature;
+  temp["status"] = connected ? "ok" : "disconnected";
+  if (connected) temp["value"] = temperature;
   temp["unit"] = "°C";
 
   JsonObject hum = sensors.add<JsonObject>();
   hum["type"] = "humidity";
   hum["label"] = "Humidity";
-  hum["value"] = humidity;
+  hum["status"] = connected ? "ok" : "disconnected";
+  if (connected) hum["value"] = humidity;
   hum["unit"] = "%";
 
   return true;

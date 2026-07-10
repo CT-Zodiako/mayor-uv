@@ -20,6 +20,7 @@ void Bme280Sensor::begin() {
 
   if (!available) {
     Serial.printf("BME280 not found on SDA=%u SCL=%u at 0x76/0x77\n", sdaPin, sclPin);
+    Serial.println("WARNING: BME280 temperature/pressure/humidity sensor is NOT connected.");
     return;
   }
 
@@ -27,32 +28,32 @@ void Bme280Sensor::begin() {
 }
 
 bool Bme280Sensor::read(JsonArray sensors) {
-  if (!available) {
-    return false;
-  }
-
   JsonObject temp = sensors.add<JsonObject>();
   temp["type"] = "temperature_bme280";
   temp["label"] = "Temperature BME280";
-  temp["value"] = bme.readTemperature();
+  temp["status"] = available ? "ok" : "disconnected";
+  if (available) temp["value"] = bme.readTemperature();
   temp["unit"] = "°C";
 
   JsonObject humidity = sensors.add<JsonObject>();
   humidity["type"] = "humidity_bme280";
   humidity["label"] = "Humidity BME280";
-  humidity["value"] = bme.readHumidity();
+  humidity["status"] = available ? "ok" : "disconnected";
+  if (available) humidity["value"] = bme.readHumidity();
   humidity["unit"] = "%";
 
   JsonObject pressure = sensors.add<JsonObject>();
   pressure["type"] = "pressure";
   pressure["label"] = "Pressure";
-  pressure["value"] = bme.readPressure() / 100.0F;
+  pressure["status"] = available ? "ok" : "disconnected";
+  if (available) pressure["value"] = bme.readPressure() / 100.0F;
   pressure["unit"] = "hPa";
 
   JsonObject altitude = sensors.add<JsonObject>();
   altitude["type"] = "altitude_estimated";
   altitude["label"] = "Estimated Altitude";
-  altitude["value"] = bme.readAltitude(1013.25F);
+  altitude["status"] = available ? "ok" : "disconnected";
+  if (available) altitude["value"] = bme.readAltitude(1013.25F);
   altitude["unit"] = "m";
 
   return true;

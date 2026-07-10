@@ -11,9 +11,10 @@
 #define STATUS_INTERVAL_MS 30000
 
 #define DHT_PIN 4
+// Supported: DHT11 or DHT22. Must match the physically connected sensor.
 #define DHT_TYPE DHT22
-#define UV_SENSOR_PIN 35
-#define LIGHT_SENSOR_PIN 34
+#define UV_SENSOR_PIN 33
+#define LIGHT_SENSOR_PIN 32
 
 #define I2C_SDA_PIN 21
 #define I2C_SCL_PIN 22

@@ -1,2 +1,4 @@
-export const API_BASE_URL = 'http://localhost:3000';
-export const REALTIME_URL = 'http://localhost:3000';
+import { environment } from '../../../environments/environment';
+
+export const API_BASE_URL = environment.apiUrl;
+export const REALTIME_URL = environment.realtimeUrl;

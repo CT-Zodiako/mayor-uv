@@ -10,4 +10,8 @@ export class StationsApiService {
   list() {
     return this.http.get<Station[]>(`${API_BASE_URL}/stations`);
   }
+
+  findById(id: string) {
+    return this.http.get<Station>(`${API_BASE_URL}/stations/${id}`);
+  }
 }
