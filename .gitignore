@@ -1,5 +1,7 @@
 # Local Pi runtime state
 .atl/
+.pi-subagents/
+.pi/gentle-ai/
 
 # Dependencies and generated output
 node_modules/
